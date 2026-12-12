@@ -36,8 +36,7 @@ local Locales = {
     EN = {Farm = "Auto Farm", PvP = "PVP / ESP", Teleport = "Teleport", Boss = "Boss / Raid", Dungeon = "Dungeon", RaceV4 = "Race V4", SeaEvent = "Sea Event", Shop = "Shop", Misc = "Misc"},
     CN = {Farm = "自动刷级", PvP = "战斗 / 透视", Teleport = "传送", Boss = "首领 / 副本", Dungeon = "地下城", RaceV4 = "种族 V4", SeaEvent = "海上事件", Shop = "商店", Misc = "其他"}
 }
-2. Khung GUI chính
-lua
+
 local ScreenGui = Instance.new("ScreenGui", TargetGui)
 ScreenGui.Name = "MHG_SCR_UI"
 ScreenGui.ResetOnSpawn = false
@@ -144,8 +143,7 @@ local function CreateTab(key)
     Tabs[key], Pages[key] = btn, page
     return page
 end
-3. Các hàm UI (Toggle, Button, Dropdown, Slider)
-lua
+
 local function AddToggle(page, text, default, cb)
     local state = default
     local btn = Instance.new("TextButton", page)
@@ -271,8 +269,7 @@ local function AddSlider(page, text, minV, maxV, defV, cb)
     m.MouseButton1Click:Connect(function() val = math.max(minV, val - step) lbl.Text = text .. ": " .. val cb(val) end)
     p.MouseButton1Click:Connect(function() val = math.min(maxV, val + step) lbl.Text = text .. ": " .. val cb(val) end)
 end
-4. Hàm tiện ích (Tween, Equip, Ally, FOV Circle)
-lua
+
 local curTween
 local function TweenTo(cf, spd)
     local root = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
@@ -308,8 +305,7 @@ FOVCircle.ImageTransparency = 0.4
 FOVCircle.AnchorPoint = Vector2.new(0.5, 0.5)
 FOVCircle.Position = UDim2.new(0.5, 0, 0.5, 0)
 FOVCircle.Visible = false
-5. Tạo các Tab và điền Option
-lua
+
 local pFarm, pPvP, pTele = CreateTab("Farm"), CreateTab("PvP"), CreateTab("Teleport")
 local pBoss, pDung, pRace = CreateTab("Boss"), CreateTab("Dungeon"), CreateTab("RaceV4")
 local pSea, pShop, pMisc = CreateTab("SeaEvent"), CreateTab("Shop"), CreateTab("Misc")
@@ -333,8 +329,7 @@ AddToggle(pPvP, "ESP Flower", false, function(v) getgenv().MHG.ESP_Flower = v en
 AddToggle(pPvP, "ESP Chest", false, function(v) getgenv().MHG.ESP_Chest = v end)
 AddToggle(pPvP, "ESP Fruit", false, function(v) getgenv().MHG.ESP_Fruit = v end)
 AddToggle(pPvP, "ESP Người bán vật phẩm bí ẩn", false, function(v) getgenv().MHG.ESP_MysteryNPC = v end)
-6. Tab Teleport (bảng tọa độ đầy đủ)
-lua
+
 AddButton(pTele, "Teleport về Sea 1", function() CommF:InvokeServer("TravelMain") end)
 AddButton(pTele, "Teleport về Sea 2", function() CommF:InvokeServer("TravelDressrosa") end)
 AddButton(pTele, "Teleport về Sea 3", function() CommF:InvokeServer("TravelZou") end)
@@ -449,8 +444,7 @@ LocalPlayer.Idled:Connect(function()
     VirtualUser:CaptureController()
     VirtualUser:ClickButton2(Vector2.new())
 end)
-8. Bảng Quest và Material (dữ liệu farm)
-lua
+
 local function GetQuestData()
     local lv = LocalPlayer.Data.Level.Value
     if lv < 10 then return "BanditQuest1", 1, "Bandit", CFrame.new(1059, 15, 1550)
@@ -499,8 +493,7 @@ local MaterialTable = {
     ["Radioactive"]  = {Mob = "Factory Staff", Pos = CFrame.new(-500, 75, -500)},
     ["Dragon Scale"] = {Mob = "Dragon Crew Warrior", Pos = CFrame.new(5824, 52, -1101)}
 }
-9. Hàm ESP và lấy mục tiêu Aimbot
-lua
+
 local function UpdateESP(part, tagName, text, color, enabled)
     if not part then return end
     local gui = part:FindFirstChild(tagName)
@@ -551,8 +544,7 @@ local function GetClosestTarget()
     end
     return target
 end
-10. Vòng lặp chính + Aimbot Hook
-lua
+
 -- Vòng lặp logic chạy ngầm
 task.spawn(function()
     while task.wait(0.25) do
