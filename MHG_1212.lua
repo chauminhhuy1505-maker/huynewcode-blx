@@ -383,8 +383,6 @@ AddButton(pTele, "Teleport Sea 3 - Mansion", function() TweenTo(Islands["Sea 3 -
 AddButton(pTele, "Teleport Sea 3 - Tiki", function() TweenTo(Islands["Sea 3 - Tiki"], 350) end)
 AddButton(pTele, "Teleport Trial V4", function() TweenTo(Islands["Trial V4"], 350) end)
 AddButton(pTele, "Teleport Dungeon", function() TweenTo(Islands["Dungeon"], 350) end)
-7. Tab Boss / Dungeon / Race V4 / Sea Event / Shop / Misc
-lua
 -- BOSS
 AddDropdown(pBoss, "Tùy chọn Boss", {"rip_indra", "Dough King", "Cake Queen", "Don Swan", "Gorilla King"}, function(v) getgenv().MHG.SelectedBoss = v end)
 AddToggle(pBoss, "Auto Quest & Đánh Boss", false, function(v) getgenv().MHG.AutoQuestBoss = v end)
